@@ -3,449 +3,534 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luis Aristizabal — Electrical &amp; Electronic Engineering</title>
-<meta name="description" content="Luis Aristizabal: dual-degree Electrical and Electronic Engineering student at Universidad de los Andes. Power electronics, DC microgrids, embedded systems and distributed control.">
-<meta property="og:title" content="Luis Aristizabal — Technical Datasheet">
-<meta property="og:description" content="Power electronics, DC microgrids, embedded systems and distributed control.">
+<title>Luis Aristizabal — Power electronics, built and measured</title>
+<meta name="description" content="Luis Aristizabal: Electrical and Electronic Engineering student at Universidad de los Andes. Power electronics, embedded systems, distributed control and IEEE PES.">
+<meta property="og:title" content="Luis Aristizabal — Electrical & Electronic Engineering">
+<meta property="og:description" content="Power electronics, embedded systems and distributed control. Built, then measured.">
+<meta property="og:image" content="img/orca-power-assembled.webp">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='5' width='18' height='22' rx='2' fill='%23f6f6f4' stroke='%233d3d3a' stroke-width='2'/%3E%3Ccircle cx='11' cy='9' r='1.5' fill='%23c2410c'/%3E%3Cpath d='M3 11h4M3 16h4M3 21h4M25 11h4M25 16h4M25 21h4' stroke='%233d3d3a' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#133a6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23133a6b'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23f7f5ef' text-anchor='middle'%3ELA%3C/text%3E%3Ccircle cx='25' cy='8' r='2.5' fill='%23f2b43c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
+  /*
+    Palette — complementary axis on a warm field (60 / 30 / 10):
+      60%  warm paper + ink        (paper's yellow undertone sets up the blue)
+      30%  Prussian blue           (blueprint bands, links, headline accent)
+      10%  amber                   (blue's complement: markers, highlights; never body text on paper)
+  */
   :root {
-    /* 60% warm neutral field · 30% warm-grey ink · 10% accents (blue ≈ 8%, copper ≈ 2%) */
-    --bg: #f7f6f2;
-    --paper: #ffffff;
-    --ink: #2c2c2a;
-    --ink-2: #5f5e5a;
-    --ink-3: #6b6a64;
-    --line: #8a8a83;
-    --rule: #dcdad2;
-    --rule-strong: #3d3d3a;
-    --chip: #f6f6f4;
-    --accent: #2558a3;
-    --accent-soft: #e8eef7;
-    --copper: #b4501c;
-    --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "Courier New", monospace;
-    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1c1a;
-      --paper: #232321;
-      --ink: #eceae2;
-      --ink-2: #b4b2a9;
-      --ink-3: #9a988f;
-      --line: #7a7972;
-      --rule: #3a3a37;
-      --rule-strong: #d3d1c7;
-      --chip: #2a2a28;
-      --accent: #7cb0f0;
-      --accent-soft: #1e2a3a;
-      --copper: #e08a55;
-    }
+    --paper: #f7f5ef;
+    --paper-2: #efece3;
+    --ink: #16181d;
+    --ink-2: #4a4d55;
+    --ink-3: #6b6e76;
+    --rule: #dcd8cc;
+    --blue: #133a6b;
+    --blue-2: #1d4f8f;
+    --blue-tint: #e6edf6;
+    --on-blue: #e8f0fb;
+    --on-blue-2: #a9c1e2;
+    --amber: #f2b43c;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Space Mono", ui-monospace, Menlo, monospace;
+    --max: 1180px;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 16px/1.65 var(--sans);
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration-color: var(--blue-2); text-underline-offset: 3px; }
+  a:hover { color: var(--blue-2); }
+  :focus-visible { outline: 2px solid var(--blue-2); outline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
 
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 920px);
-    justify-content: center;
-    gap: 36px;
-    padding: 40px 20px 0;
-  }
-  .toc { display: none; }
-  @media (min-width: 1380px) {
-    .layout { grid-template-columns: 170px minmax(0, 920px); padding-right: 226px; }
-    .toc { display: block; }
-  }
-  .toc nav { position: sticky; top: 40px; font: 12.5px/1.4 var(--mono); }
-  .toc .label { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 6px 0 12px; }
-  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
-  .toc a {
-    display: flex; gap: 10px; padding: 6px 0 6px 14px; margin-left: -1px;
-    border-left: 2px solid transparent; text-decoration: none; color: var(--ink-2);
-  }
-  .toc a span { color: var(--ink-3); }
-  .toc a:hover { color: var(--ink); }
-  .toc a.active { color: var(--ink); border-left-color: var(--copper); font-weight: 600; }
-  .toc a.active span { color: var(--accent); }
+  /* ---------- Nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font: 600 18px var(--serif); text-decoration: none; }
+  .brand span { color: var(--blue-2); }
+  .nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; font-size: 14.5px; }
+  .nav ul a { text-decoration: none; color: var(--ink-2); }
+  .nav ul a:hover { color: var(--ink); }
 
-  .sheet {
-    min-width: 0;
-    margin: 0 0 40px;
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 40px rgba(0,0,0,.05);
-  }
+  /* ---------- Hero ---------- */
+  .hero { padding: 88px 0 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 64px; align-items: center; }
+  .eyebrow { color: var(--blue-2); margin: 0 0 22px; }
+  h1 { font: 400 clamp(46px, 7vw, 88px)/0.98 var(--serif); letter-spacing: -.035em; margin: 0 0 28px; }
+  h1 em { color: var(--blue); }
+  .lede { font-size: 19px; color: var(--ink-2); max-width: 46ch; margin: 0 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font: 500 15px var(--sans); text-decoration: none; border: 1px solid var(--ink); }
+  .btn.solid { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.solid:hover { background: var(--blue-2); color: #fff; }
+  .btn:not(.solid):hover { background: var(--ink); color: var(--paper); }
 
-  /* Title block */
-  .titleblock {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    border-bottom: 2px solid var(--rule-strong);
-  }
-  .titleblock .main { padding: 40px 44px 32px; }
-  .eyebrow {
-    font: 600 12px/1 var(--mono);
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 14px;
-  }
-  h1 {
-    font: 700 clamp(34px, 6vw, 52px)/1.05 var(--mono);
-    letter-spacing: -.02em;
-    margin: 0 0 10px;
-  }
-  .subtitle { margin: 0; color: var(--ink-2); font-size: 18px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 14px;
-    border: 1px solid var(--rule-strong);
-    border-radius: 4px;
-    font: 600 13px/1 var(--mono);
-    letter-spacing: .04em;
-    text-decoration: none;
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .btn:hover { background: var(--ink); color: var(--paper); }
-  .btn svg { width: 15px; height: 15px; fill: currentColor; }
-  .meta {
-    border-left: 1px solid var(--rule);
-    font: 12px/1.4 var(--mono);
-    min-width: 210px;
-  }
-  .meta div { padding: 12px 18px; border-bottom: 1px solid var(--rule); }
-  .meta div:last-child { border-bottom: 0; }
-  .meta span { display: block; color: var(--ink-3); text-transform: uppercase; letter-spacing: .1em; font-size: 10px; margin-bottom: 3px; }
-  .meta b { font-weight: 600; }
+  /* Portrait in a drawing frame with dimension lines */
+  .figure-frame { position: relative; padding: 34px 34px 46px 46px; }
+  .figure-frame img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; filter: saturate(.92); }
+  .figure-frame .dim { position: absolute; color: var(--ink-3); font: 11px var(--mono); }
+  .dim.h { left: 46px; right: 34px; bottom: 14px; border-top: 1px solid var(--ink-3); text-align: center; padding-top: 4px; }
+  .dim.h::before, .dim.h::after { content: ""; position: absolute; top: -6px; height: 11px; border-left: 1px solid var(--ink-3); }
+  .dim.h::before { left: 0; } .dim.h::after { right: 0; }
+  .dim.v { top: 34px; bottom: 46px; left: 14px; border-left: 1px solid var(--ink-3); }
+  .dim.v span { position: absolute; top: 50%; left: -4px; transform: rotate(-90deg) translateX(50%); transform-origin: left top; white-space: nowrap; }
+  .dim.v::before, .dim.v::after { content: ""; position: absolute; left: -6px; width: 11px; border-top: 1px solid var(--ink-3); }
+  .dim.v::before { top: 0; } .dim.v::after { bottom: 0; }
+  .figure-frame .pin { position: absolute; top: 22px; right: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--amber); }
+  .figure-frame figcaption { position: absolute; right: 34px; top: 8px; font: 11px var(--mono); color: var(--ink-3); letter-spacing: .08em; }
 
-  /* Sections */
-  section { padding: 36px 44px; border-bottom: 1px solid var(--rule); }
-  section:last-of-type { border-bottom: 0; }
-  h2 {
-    display: flex; align-items: baseline; gap: 14px;
-    font: 700 14px/1.35 var(--mono);
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    margin: 0 0 22px;
-  }
-  h2 .num { color: var(--accent); }
-  h2::after { content: ""; flex: 1; border-bottom: 1px dashed var(--rule); transform: translateY(-4px); }
-  p { margin: 0 0 1em; max-width: 68ch; }
+  /* ---------- Title block strip ---------- */
+  .titleblock { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); display: grid; grid-template-columns: repeat(4, 1fr); }
+  .titleblock div { padding: 16px 20px; border-right: 1px solid var(--rule); }
+  .titleblock div:last-child { border-right: 0; }
+  .titleblock span { display: block; color: var(--ink-3); font: 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+  .titleblock b { font: 600 15.5px var(--sans); }
 
-  .features { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 28px; }
-  .features li { position: relative; padding-left: 22px; }
-  .features li::before {
-    content: ""; position: absolute; left: 0; top: .62em;
-    width: 8px; height: 8px; border: 1.5px solid var(--accent); transform: rotate(45deg);
-  }
+  /* ---------- Sections ---------- */
+  section { padding: 104px 0; }
+  .sec-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+  h2 { font: 400 clamp(36px, 5vw, 58px)/1.02 var(--serif); letter-spacing: -.03em; margin: 0; }
+  h2 em { color: var(--blue); }
+  .sec-head p { margin: 0; color: var(--ink-2); max-width: 52ch; }
 
-  /* Pinout */
-  .pinout { display: flex; justify-content: center; }
-  .pinout svg { width: 100%; max-width: 680px; height: auto; }
-  .pinout text { font-family: var(--mono); font-size: 14px; fill: var(--ink); }
-  .pinout .sub { font-size: 12px; fill: var(--ink-2); }
-  .pinout .body { fill: var(--chip); stroke: var(--rule-strong); }
-  .pinout .pin line { stroke: var(--line); stroke-width: 1.5; transition: stroke .15s; }
-  .pinout .pin rect { fill: var(--line); transition: fill .15s; }
-  .pinout .pin:hover line { stroke: var(--copper); }
-  .pinout .pin:hover rect { fill: var(--copper); }
-  .pinout .pin:hover text { fill: var(--copper); }
-  .caption { max-width: none; text-align: center; font: 12px var(--mono); color: var(--ink-3); margin-top: 10px; }
+  /* Project article */
+  .project { display: grid; grid-template-columns: 90px 1fr; gap: 0 32px; padding: 56px 0; border-top: 1px solid var(--rule); }
+  .project:first-of-type { border-top: 1.5px solid var(--ink); }
+  .project .num { font: 400 46px/1 var(--serif); color: var(--blue); }
+  .project h3 { font: 600 clamp(28px, 3.2vw, 38px)/1.1 var(--serif); letter-spacing: -.02em; margin: 0 0 6px; }
+  .project h3 a { text-decoration: none; }
+  .project h3 a::after { content: "↗"; font: 400 .55em var(--sans); color: var(--blue-2); margin-left: 8px; vertical-align: .5em; }
+  .project .kicker { color: var(--ink-3); margin: 0 0 18px; }
+  .project .body { display: grid; grid-template-columns: 1fr 300px; gap: 40px; }
+  .project .body p { margin: 0 0 14px; color: var(--ink-2); max-width: 62ch; }
+  .project .body strong { color: var(--ink); }
+  .spec { font: 12.5px/1.5 var(--mono); border: 1px solid var(--ink); align-self: start; }
+  .spec div { display: grid; grid-template-columns: 96px 1fr; border-bottom: 1px solid var(--rule); }
+  .spec div:last-child { border-bottom: 0; }
+  .spec dt, .spec dd { margin: 0; padding: 8px 10px; }
+  .spec dt { color: var(--ink-3); border-right: 1px solid var(--rule); text-transform: uppercase; font-size: 10.5px; letter-spacing: .08em; }
+  .gallery { grid-column: 2; display: grid; gap: 12px; margin-top: 30px; }
+  .g-orca { grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: 240px 240px auto; }
+  .g-orca .film { grid-column: 1 / -1; aspect-ratio: 16 / 9; background: #0c0f0d; }
+  .g-orca .vid video, .g-orca .film video { object-fit: contain; background: #0c0f0d; }
+  .g-orca .vid { background: #0c0f0d; }
+  .g-orca .a { grid-row: span 2; }
+  .g-orca .d { grid-column: span 2; }
+  .g-lv { grid-template-columns: 0.9fr 1fr 1.45fr; align-items: stretch; }
+  .gallery figure { margin: 0; position: relative; overflow: hidden; border-radius: 3px; background: var(--paper-2); }
+  .gallery img, .gallery video { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .gallery button { all: unset; display: block; width: 100%; height: 100%; cursor: zoom-in; }
+  .gallery button:focus-visible { outline: 2px solid var(--blue-2); outline-offset: -2px; }
+  .gallery figure:hover img { transform: scale(1.03); }
+  .gallery figcaption { position: absolute; left: 0; bottom: 0; right: 0; padding: 22px 12px 9px; font: 11px var(--mono); letter-spacing: .06em; color: #fff; background: linear-gradient(transparent, rgba(10,14,22,.72)); pointer-events: none; }
+  .video-tag { position: absolute; top: 10px; left: 10px; font: 10.5px var(--mono); letter-spacing: .1em; color: var(--ink); background: var(--amber); padding: 3px 7px; border-radius: 2px; }
 
-  /* Tables */
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-  th {
-    text-align: left;
-    font: 600 11px/1.2 var(--mono);
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-    border-top: 2px solid var(--rule-strong);
-    border-bottom: 1px solid var(--rule-strong);
-    padding: 10px 12px;
-    white-space: nowrap;
-  }
-  td { padding: 11px 12px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
-  tr:last-child td { border-bottom: 1px solid var(--rule-strong); }
-  td.sym { font-family: var(--mono); font-style: italic; color: var(--ink-2); white-space: nowrap; }
-  td.cond { color: var(--ink-2); }
-  .level { display: flex; align-items: center; gap: 10px; white-space: nowrap; font: 12px var(--mono); }
-  .bar { display: inline-flex; gap: 3px; }
-  .bar i { width: 10px; height: 10px; border: 1px solid var(--line); }
-  .bar i.on { background: var(--accent); border-color: var(--accent); }
+  /* Blueprint illustration for PV */
+  .plot { grid-column: 2; margin-top: 30px; background: var(--blue); border-radius: 3px; padding: 22px 24px 14px;
+          background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+          background-size: 24px 24px; }
+  .plot svg { width: 100%; height: auto; }
+  .plot text { font-family: var(--mono); font-size: 11px; fill: var(--on-blue-2); }
 
-  /* Applications */
-  .apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .app {
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 20px 22px;
-    display: flex; flex-direction: column;
-    transition: border-color .15s, transform .15s;
-  }
-  .app:hover { border-color: var(--rule-strong); transform: translateY(-2px); }
-  .app.wide { grid-column: 1 / -1; }
-  .app .ref { font: 600 11px var(--mono); color: var(--ink-3); letter-spacing: .1em; }
-  .app h3 { font: 700 18px/1.3 var(--mono); margin: 4px 0 10px; }
-  .app h3 a { text-decoration: none; }
-  .app h3 a::after { content: " ↗"; color: var(--accent); font-size: .8em; }
-  .app p { font-size: 14.5px; color: var(--ink-2); margin-bottom: 14px; }
-  .app .collab { font-size: 13px; color: var(--ink-3); margin-bottom: 14px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-  .tags span {
-    font: 11.5px/1 var(--mono);
-    padding: 5px 8px;
-    background: var(--accent-soft);
-    color: var(--ink);
-    border-radius: 3px;
-  }
+  /* Compact projects */
+  .minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); margin-left: 122px; }
+  .mini { padding: 34px 28px 10px 0; }
+  .mini + .mini { padding-left: 28px; border-left: 1px solid var(--rule); }
+  .mini .mono { color: var(--blue-2); font-size: 11px; }
+  .mini h4 { font: 600 22px/1.2 var(--serif); margin: 8px 0 8px; }
+  .mini h4 a { text-decoration: none; }
+  .mini p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+  .mini .tools { font: 11.5px var(--mono); color: var(--ink-3); }
+  .award { display: inline-flex; align-items: center; gap: 8px; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; background: var(--amber); color: var(--ink); padding: 4px 9px; border-radius: 2px; }
 
-  .note {
-    font: italic 13px var(--mono);
-    color: var(--ink-3);
-    text-align: center;
-    margin: 26px 0 0;
-    max-width: none;
-  }
+  /* ---------- Blueprint band ---------- */
+  .blueprint { background: var(--blue); color: var(--on-blue); position: relative;
+    background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px),
+                      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
+  .blueprint h2 em { color: var(--amber); }
+  .blueprint .sec-head p { color: var(--on-blue-2); }
+  .blueprint .eyebrow { color: var(--amber); }
+  .chapter { display: grid; grid-template-columns: 300px 1fr; gap: 48px; padding: 48px 0; border-top: 1px solid rgba(232,240,251,.35); }
+  .chapter h3 { font: 600 28px/1.15 var(--serif); margin: 8px 0 12px; }
+  .chapter p { color: var(--on-blue-2); margin: 0; font-size: 16px; }
+  .chapter .mono { color: var(--amber); font-size: 11px; }
+  .bp-grid { display: grid; gap: 10px; }
+  .bp-grid figure { margin: 0; position: relative; overflow: hidden; border: 1.5px solid rgba(232,240,251,.55); padding: 6px; background: rgba(255,255,255,.03); }
+  .bp-grid button { all: unset; display: block; position: relative; overflow: hidden; min-height: 0; cursor: zoom-in; }
+  .bp-grid button:focus-visible { outline: 2px solid var(--amber); }
+  .bp-grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .bp-grid figure:hover img { transform: scale(1.03); }
+  .bp-grid figcaption { font: 10.5px var(--mono); letter-spacing: .06em; color: var(--on-blue-2); padding: 7px 2px 1px; text-transform: uppercase; }
+  .bp-pes { grid-template-columns: 1.3fr 1fr 1fr; grid-auto-rows: 250px; }
+  .bp-pes .wide { grid-column: span 2; }
+  .bp-pes figure, .bp-two figure, .bp-spec figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .bp-two { grid-template-columns: 1.6fr 1fr; grid-auto-rows: 260px; }
+  .bp-spec { grid-template-columns: 1fr 1.2fr 1fr; grid-auto-rows: 240px; }
 
-  footer {
-    max-width: 920px; margin: 0 auto 40px; padding: 0 4px;
-    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    font: 12px var(--mono); color: var(--ink-3);
-  }
+  /* ---------- Skills ---------- */
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--ink); }
+  .skill { padding: 26px 24px 26px 0; }
+  .skill + .skill { padding-left: 24px; border-left: 1px solid var(--rule); }
+  .skill .mono { color: var(--blue-2); font-size: 11px; }
+  .skill h4 { font: 600 21px var(--serif); margin: 8px 0 10px; }
+  .skill ul { list-style: none; margin: 0; padding: 0; color: var(--ink-2); font-size: 15px; }
+  .skill li { padding: 3px 0; }
 
+  /* ---------- Contact ---------- */
+  .contact { padding: 120px 0 56px; }
+  .contact h2 { font-size: clamp(44px, 7vw, 96px); max-width: 14ch; margin-bottom: 36px; }
+  .contact .cta { margin-bottom: 90px; }
+  footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; font-size: 13.5px; color: var(--ink-3); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* ---------- Lightbox ---------- */
+  dialog { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
+  dialog::backdrop { background: rgba(10, 20, 36, .9); }
+  dialog img { max-width: 92vw; max-height: 84vh; object-fit: contain; border-radius: 2px; }
+  dialog p { color: var(--on-blue); font: 12px var(--mono); letter-spacing: .06em; text-align: center; margin: 12px 0 0; }
+  dialog .close { position: fixed; top: 18px; right: 22px; all: unset; position: fixed; top: 16px; right: 22px; color: #fff; font: 28px var(--sans); cursor: pointer; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero .wrap, .sec-head, .chapter { grid-template-columns: 1fr; gap: 32px; }
+    .hero .figure-frame { max-width: 420px; }
+    .project .body { grid-template-columns: 1fr; }
+    .minis { margin-left: 0; grid-template-columns: 1fr; }
+    .mini + .mini { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+    .skills { grid-template-columns: 1fr 1fr; }
+    .skill:nth-child(3) { padding-left: 0; border-left: 0; }
+  }
   @media (max-width: 720px) {
-    .layout { padding: 0; }
-    .sheet { margin: 0; border: 0; box-shadow: none; }
-    .titleblock { grid-template-columns: 1fr; }
-    .meta { border-left: 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; }
-    .meta div { border-right: 1px solid var(--rule); }
-    .titleblock .main, section { padding-left: 22px; padding-right: 22px; }
-    .features, .apps { grid-template-columns: 1fr; }
-    footer { padding: 16px 22px; }
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .nav ul { gap: 16px; font-size: 13.5px; }
+    .nav ul li.opt { display: none; }
+    .hero { padding: 48px 0 40px; }
+    section { padding: 72px 0; }
+    .titleblock { grid-template-columns: 1fr 1fr; }
+    .titleblock div:nth-child(2) { border-right: 0; }
+    .titleblock div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+    .project { grid-template-columns: 1fr; }
+    .project .num { font-size: 34px; margin-bottom: 10px; }
+    .gallery, .plot { grid-column: 1; }
+    .g-orca { grid-template-columns: 1fr 1fr; grid-template-rows: 440px 150px 200px auto; }
+    .g-orca .a { grid-row: auto; grid-column: span 2; }
+    .g-orca .d { grid-column: span 2; }
+    .g-lv { grid-template-columns: 1fr 1fr; }
+    .g-lv .vid { grid-column: span 2; order: -1; max-height: 520px; }
+    .bp-pes, .bp-two, .bp-spec { grid-template-columns: 1fr; grid-auto-rows: 230px; }
+    .bp-pes .wide { grid-column: auto; }
+    .skills { grid-template-columns: 1fr; }
+    .skill, .skill + .skill { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
   }
-
-  @media print {
-    body { background: #fff; color: #000; font-size: 11pt; }
-    .sheet { margin: 0; border: 0; box-shadow: none; max-width: none; }
-    .btn.print, footer, .toc { display: none; }
-    .layout { display: block; padding: 0; }
-    section { break-inside: avoid-page; padding: 20px 0; }
-    .titleblock .main { padding: 0 0 20px; }
-    .app { break-inside: avoid; }
-    a { text-decoration: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gallery img { transition: none; } }
 </style>
 </head>
 <body>
 
-<div class="layout">
-<aside class="toc">
-  <nav aria-label="Contents">
-    <p class="label">Contents</p>
-    <ol>
-      <li><a href="#description"><span>01</span>Description</a></li>
-      <li><a href="#features"><span>02</span>Features</a></li>
-      <li><a href="#pinout"><span>03</span>Pin Configuration</a></li>
-      <li><a href="#characteristics"><span>04</span>Characteristics</a></li>
-      <li><a href="#applications"><span>05</span>Applications</a></li>
-      <li><a href="#revisions"><span>06</span>Revisions</a></li>
-    </ol>
-  </nav>
-</aside>
-
-<main class="sheet">
-
-  <header class="titleblock">
-    <div class="main">
-      <p class="eyebrow">Technical Datasheet</p>
-      <h1>LUIS ARISTIZABAL</h1>
-      <p class="subtitle">Electrical &amp; Electronic Engineering · Universidad de los Andes</p>
-      <nav class="links" aria-label="Contact">
-        <a class="btn" href="https://www.linkedin.com/in/luis-angel-aristizabal-correa-09015a359/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-          LinkedIn
-        </a>
-        <a class="btn" href="https://github.com/laristizabal1" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
-          GitHub
-        </a>
-        <a class="btn" href="mailto:luis0415angelco@gmail.com">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm10 8.5L3.4 6H3v.6l9 6.8 9-6.8V6h-.4L12 12.5z"/></svg>
-          Email
-        </a>
-        <button class="btn print" type="button" onclick="window.print()">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v5H6zM4 8h16a2 2 0 0 1 2 2v7h-4v5H6v-5H2v-7a2 2 0 0 1 2-2zm4 9v3h8v-3H8z"/></svg>
-          Save as PDF
-        </button>
-      </nav>
-    </div>
-    <div class="meta">
-      <div><span>Part No.</span><b>LA-EE/EI</b></div>
-      <div><span>Revision</span><b>1.3</b></div>
-      <div><span>Location</span><b>Bogotá, CO</b></div>
-      <div><span>Program</span><b>B.Sc. EE + EI</b></div>
-    </div>
-  </header>
-
-  <section id="description">
-    <h2><span class="num">01</span>General Description</h2>
-    <p>Dual-degree student in Electrical Engineering and Electronic Engineering at Universidad de los Andes (Bogotá, Colombia), working across the stack from power electronics instrumentation to distributed control theory.</p>
-    <p>Recent work spans traceable photovoltaic array emulation for DC microgrids, population-game-based coordination for electric vehicle charging benchmarked against model predictive control, and embedded multi-sensor wearables combining IMU-based gesture detection, RF communication, and real-time web telemetry. Projects are consistently built on state-machine control logic and validated against theoretical or centralized-optimum benchmarks rather than left unverified.</p>
-  </section>
-
-  <section id="features">
-    <h2><span class="num">02</span>Features</h2>
-    <ul class="features">
-      <li>Dual degree: B.Sc. Electrical Engineering + B.Sc. Electronic Engineering</li>
-      <li>Design and instrumentation of programmable DC power supplies for microgrids</li>
-      <li>Embedded firmware on ESP32/Arduino with state machines and real-time control</li>
-      <li>Sensor fusion (IMU, color sensors, wireless telemetry) for robotic platforms</li>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">L. Aristizabal<span>.</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#community">Community</a></li>
+      <li class="opt"><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow mono">Electrical &amp; Electronic Engineering · Universidad de los Andes</p>
+        <h1>Power electronics, <em>built and measured.</em></h1>
+        <p class="lede">I'm Luis Aristizabal, a dual-degree engineering student in Bogotá. I design converters, firmware and the controllers that coordinate them, and I validate every design against real hardware or a theoretical benchmark.</p>
+        <div class="cta">
+          <a class="btn solid" href="#work">See my work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="figure-frame">
+        <figcaption>FIG. 0</figcaption>
+        <span class="pin" aria-hidden="true"></span>
+        <img src="img/portrait.webp" width="400" height="400" alt="Portrait of Luis Aristizabal in front of a brick colonial building">
+        <div class="dim h" aria-hidden="true">EE + EI</div>
+        <div class="dim v" aria-hidden="true"><span>BOGOTÁ, CO</span></div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="titleblock">
+      <div><span>Program</span><b>B.Sc. Electrical + Electronic Eng.</b></div>
+      <div><span>Focus</span><b>Power · Control · Embedded</b></div>
+      <div><span>Community</span><b>IEEE Power &amp; Energy Society</b></div>
+      <div><span>Based in</span><b>Bogotá, Colombia</b></div>
+    </div>
+  </div>
+
+  <!-- ===== Work ===== -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Selected <em>work</em></h2>
+        <p>Hardware and control projects, most of them built with teammates. Each one went past simulation: it was assembled, measured and compared with what the theory predicted.</p>
+      </div>
+
+      <!-- ORCA + KRILL -->
+      <article class="project">
+        <div class="num">01</div>
+        <div>
+          <h3><a href="https://github.com/fgutep/ORCA-Board" target="_blank" rel="noopener">ORCA + KRILL</a></h3>
+          <p class="kicker mono">Open robotics hardware · Power stage</p>
+          <div class="body">
+            <div>
+              <p><strong>ORCA</strong> (Open Robotics Control Architecture) is an open-hardware board pair for ROS 2 robots: a control board that runs as a native ROS 2 node over USB or Wi-Fi, and a power board that feeds it.</p>
+              <p><strong>I designed the power board, KRILL</strong> (Kinetic Robot Interface for LiPo Loads). It's a 4-layer, 2 oz copper four-switch buck-boost built around an LM5175 controller, so the output holds steady whether a 2S–6S LiPo pack is above or below it. I simulated it in LTspice across operating corners and routed it by hand in KiCad.</p>
+              <p>On the bench it measured 92.5 % peak efficiency, held 125 W at 25 V, ran 10 minutes at 5 A without cutting out, and drove two Faulhaber motors at 12 V while its input was swept from 8 to 24 V. The control board (ESP32-S3, BNO085 IMU, servo drivers, CAN bus) was designed by the rest of the team.</p>
+              <p style="font-size:14px;color:var(--ink-3)">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a> · MIT licensed</p>
+            </div>
+            <dl class="spec">
+              <div><dt>Board</dt><dd>KRILL (power)</dd></div>
+              <div><dt>Topology</dt><dd>4-switch buck-boost</dd></div>
+              <div><dt>Controller</dt><dd>LM5175</dd></div>
+              <div><dt>Input</dt><dd>2S–6S LiPo</dd></div>
+              <div><dt>Output</dt><dd>140 W nominal</dd></div>
+              <div><dt>Efficiency</dt><dd>92.5 % peak, measured</dd></div>
+              <div><dt>Stack-up</dt><dd>4 layers · 2 oz</dd></div>
+              <div><dt>Tools</dt><dd>LTspice · KiCad</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="gallery g-orca">
+          <figure class="a vid">
+            <video src="media/krill-promo.mp4" poster="img/krill-promo-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="900" aria-label="KRILL promo: the power board holds a steady output while the battery voltage changes"></video>
+            <span class="video-tag">KRILL · PROMO</span>
+          </figure>
+          <figure class="b"><button data-full="img/orca-power-pcb.webp"><img src="img/orca-power-pcb.webp" loading="lazy" width="960" height="1280" alt="Close view of the assembled green KRILL buck-boost PCB with inductor, capacitors and XT60 connectors"></button><figcaption>KRILL, assembled</figcaption></figure>
+          <figure class="c"><button data-full="img/orca-robot.webp"><img src="img/orca-robot.webp" loading="lazy" width="1280" height="960" alt="The stacked ORCA robot with a webcam on top, brass standoffs and blue printed plates"></button><figcaption>Vision robot stack</figcaption></figure>
+          <figure class="d"><button data-full="img/orca-power-assembled.webp"><img src="img/orca-power-assembled.webp" loading="lazy" width="1600" height="1200" alt="The KRILL power board mounted on a blue 3D-printed robot base between two wheels, next to the battery"></button><figcaption>KRILL on the robot base</figcaption></figure>
+          <figure class="film">
+            <video src="media/orca-promo.mp4" poster="img/orca-promo-poster.jpg" controls muted playsinline preload="none" width="1280" height="720" aria-label="ORCA and KRILL project film: boards, ROS 2 interface, bench results and robots"></video>
+          </figure>
+        </div>
+      </article>
+
+      <!-- limpiaVidrios -->
+      <article class="project">
+        <div class="num">02</div>
+        <div>
+          <h3><a href="https://github.com/fgutep/limpiaVidrios" target="_blank" rel="noopener">limpiaVidrios</a></h3>
+          <p class="kicker mono">Robotics · Embedded firmware</p>
+          <div class="body">
+            <div>
+              <p>A window-cleaning robot governed by a motor state machine. It reads a TCS34725 colour sensor and an MPU6050 IMU for orientation, shows battery level on NeoPixels, and is driven from a gamepad over Bluepad32.</p>
+              <p>Telemetry streams over WiFi to a live dashboard, as in the clip: the IMU's acceleration updates in real time while the robot is driven.</p>
+              <p style="font-size:14px;color:var(--ink-3)">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a></p>
+            </div>
+            <dl class="spec">
+              <div><dt>MCU</dt><dd>ESP32</dd></div>
+              <div><dt>Sensors</dt><dd>MPU6050 · TCS34725</dd></div>
+              <div><dt>Control</dt><dd>State machine</dd></div>
+              <div><dt>Input</dt><dd>Gamepad (Bluepad32)</dd></div>
+              <div><dt>Link</dt><dd>WiFi telemetry</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="gallery g-lv">
+          <figure class="vid">
+            <video src="media/limpiavidrios-demo.mp4" poster="img/limpiavidrios-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="960" aria-label="Driving the robot with a gamepad while a laptop dashboard plots live IMU data"></video>
+            <span class="video-tag">LIVE DEMO</span>
+          </figure>
+          <figure><button data-full="img/limpiavidrios-pcb.webp"><img src="img/limpiavidrios-pcb.webp" loading="lazy" width="689" height="919" alt="The robot's ESP32 carrier PCB with IMU, I2C headers and screw terminals, silkscreen reading 'If you can read this, you're too close'"></button><figcaption>Carrier PCB</figcaption></figure>
+          <figure><button data-full="img/limpiavidrios-lab.webp"><img src="img/limpiavidrios-lab.webp" loading="lazy" width="1225" height="919" alt="The team in a small lab room full of tools, a whiteboard and a model aircraft"></button><figcaption>Late night in the lab</figcaption></figure>
+        </div>
+      </article>
+
+      <!-- PV -->
+      <article class="project">
+        <div class="num">03</div>
+        <div>
+          <h3><a href="https://github.com/laristizabal1/PV-Emulator" target="_blank" rel="noopener">PV Array Emulator</a></h3>
+          <p class="kicker mono">Power electronics · DC microgrids</p>
+          <div class="body">
+            <div>
+              <p>A traceable photovoltaic array emulator built around a programmable DC power supply (EA-PS 10060-170). It computes the maximum power point and I-V curve from real solar data (NASA POWER API) with single- and two-diode models, then drives the source over SCPI.</p>
+              <p>An optional Modbus TCP bridge exposes live measurements to SCADA/PLC systems. It was validated against a real MPPT inverter and electronic-load hardware.</p>
+              <p style="font-size:14px;color:var(--ink-3)">With <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a></p>
+            </div>
+            <dl class="spec">
+              <div><dt>Source</dt><dd>EA-PS 10060-170</dd></div>
+              <div><dt>Model</dt><dd>1- &amp; 2-diode</dd></div>
+              <div><dt>Data</dt><dd>NASA POWER API</dd></div>
+              <div><dt>Interfaces</dt><dd>SCPI · Modbus TCP</dd></div>
+              <div><dt>UI</dt><dd>Dash</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="plot" aria-hidden="true">
+          <svg viewBox="0 0 800 220">
+            <g stroke="rgba(232,240,251,.55)" stroke-width="1.2" fill="none"><path d="M60 190 H770 M60 190 V20"/></g>
+            <path d="M60 50 L470 56 C540 60 580 80 610 120 C630 150 642 172 650 190" fill="none" stroke="#e8f0fb" stroke-width="2.4"/>
+            <path d="M60 190 C200 150 380 80 520 66 C570 64 600 90 625 140 C638 166 646 182 650 190" fill="none" stroke="#f2b43c" stroke-width="2" stroke-dasharray="6 5"/>
+            <circle cx="548" cy="72" r="6" fill="#f2b43c"/>
+            <path d="M548 72 V190" stroke="#f2b43c" stroke-dasharray="2 4"/>
+            <text x="560" y="64">MPP</text>
+            <text x="70" y="40">I (A)</text>
+            <text x="300" y="112" fill="#f2b43c" style="fill:#f2b43c">P (W)</text>
+            <text x="700" y="210">V (V)</text>
+            <text x="60" y="210">0</text>
+          </svg>
+        </div>
+      </article>
+
+      <div class="minis">
+        <div class="mini">
+          <span class="award">★ Best Electronic Eng. project</span>
+          <h4 style="margin-top:14px">RASTRO</h4>
+          <p>Awarded best Electronic Engineering project of the semester at Universidad de los Andes' <em>Semana de la Innovación</em>.</p>
+        </div>
+        <div class="mini">
+          <span class="mono">04 · Embedded · RF</span>
+          <h4><a href="https://github.com/fg-edu-tep/MENTORU" target="_blank" rel="noopener">MENTORU ↗</a></h4>
+          <p>Distributed ESP32 biometric monitoring: wearables broadcast physiological and motion signals over a custom ESP-NOW protocol to a receiver that serves live JSON over HTTP.</p>
+          <p class="tools">ESP32 · ESP-NOW · KiCad · LVGL</p>
+        </div>
+        <div class="mini">
+          <span class="mono">05 · Distributed control</span>
+          <h4><a href="https://github.com/laristizabal1/EV-Charging-GT" target="_blank" rel="noopener">EV-Charging-GT ↗</a></h4>
+          <p>EV charging coordination with Generalized Nash Equilibrium population games, benchmarked against MPC and the centralized optimum.</p>
+          <p class="tools">Population games · MPC · CasADi + IPOPT</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section id="pinout">
-    <h2><span class="num">03</span>Pin Configuration — Areas of Interest</h2>
-    <div class="pinout">
-      <svg viewBox="0 0 680 240" role="img" aria-labelledby="pin-title">
-        <title id="pin-title">Pin diagram of areas of interest: Energy, Power, Embedded, Instrumentation, Control, Signals, Communications, Data</title>
-        <rect class="body" x="250" y="40" width="180" height="160" rx="6" stroke-width="1.5"/>
-        <circle cx="264" cy="54" r="4" fill="var(--copper)"/>
-        <text x="340" y="116" text-anchor="middle" font-weight="bold">L. ARISTIZABAL</text>
-        <text class="sub" x="340" y="136" text-anchor="middle">EE / EI</text>
+  <!-- ===== Community (blueprint) ===== -->
+  <section id="community" class="blueprint">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Sheet 2 · Beyond the bench</p>
+          <h2>Community &amp; <em>leadership</em></h2>
+        </div>
+        <p>Engineering is a team sport. Outside the lab I help run activities with the IEEE Power &amp; Energy Society at Uniandes, and I take part in regional IEEE events across Latin America.</p>
+      </div>
 
-        <g class="pin"><line x1="206" y1="60" x2="250" y2="60"/><rect x="200" y="56" width="8" height="8"/><text x="192" y="65" text-anchor="end">1  Energy</text></g>
-        <g class="pin"><line x1="206" y1="100" x2="250" y2="100"/><rect x="200" y="96" width="8" height="8"/><text x="192" y="105" text-anchor="end">2  Power</text></g>
-        <g class="pin"><line x1="206" y1="140" x2="250" y2="140"/><rect x="200" y="136" width="8" height="8"/><text x="192" y="145" text-anchor="end">3  Embedded</text></g>
-        <g class="pin"><line x1="206" y1="180" x2="250" y2="180"/><rect x="200" y="176" width="8" height="8"/><text x="192" y="185" text-anchor="end">4  Instrumentation</text></g>
+      <div class="chapter">
+        <div>
+          <span class="mono">IEEE PES · Uniandes student chapter</span>
+          <h3>Bringing the power sector to campus</h3>
+          <p>Industry talks, technical visits and info sessions with the Power &amp; Energy Society chapter, including joint activities with the Power Electronics Society chapter.</p>
+        </div>
+        <div class="bp-grid bp-pes">
+          <figure class="wide"><button data-full="img/pes-abb-talk.webp"><img src="img/pes-abb-talk.webp" loading="lazy" width="1600" height="1200" alt="Group photo after an ABB talk on digital electrical substations, holding the IEEE Uniandes flag"></button><figcaption>Industry talk · Digital substations</figcaption></figure>
+          <figure><button data-full="img/pes-plant-visit.webp"><img src="img/pes-plant-visit.webp" loading="lazy" width="1600" height="1204" alt="Chapter members in hard hats inside a power plant turbine hall with the PES flag"></button><figcaption>Technical visit</figcaption></figure>
+          <figure><button data-full="img/pes-info-session.webp"><img src="img/pes-info-session.webp" loading="lazy" width="1280" height="960" alt="Large group at a PES information session in front of a slide titled ¿Qué es IEEE PES?"></button><figcaption>Chapter info session</figcaption></figure>
+          <figure class="wide"><button data-full="img/pes-pels-group.webp"><img src="img/pes-pels-group.webp" loading="lazy" width="1280" height="960" alt="Group holding the green PES flag and the red Power Electronics Society flag in a classroom"></button><figcaption>PES × PELS session</figcaption></figure>
+        </div>
+      </div>
 
-        <g class="pin"><line x1="430" y1="60" x2="474" y2="60"/><rect x="472" y="56" width="8" height="8"/><text x="488" y="65">5  Control</text></g>
-        <g class="pin"><line x1="430" y1="100" x2="474" y2="100"/><rect x="472" y="96" width="8" height="8"/><text x="488" y="105">6  Signals</text></g>
-        <g class="pin"><line x1="430" y1="140" x2="474" y2="140"/><rect x="472" y="136" width="8" height="8"/><text x="488" y="145">7  Communications</text></g>
-        <g class="pin"><line x1="430" y1="180" x2="474" y2="180"/><rect x="472" y="176" width="8" height="8"/><text x="488" y="185">8  Data</text></g>
-      </svg>
-    </div>
-    <p class="caption">Fig. 1 — Package: DIP-8 (top view)</p>
-  </section>
+      <div class="chapter">
+        <div>
+          <span class="mono">IEEE PES Region 9 · 2025</span>
+          <h3>Chapter Leaders Training</h3>
+          <p>Training with student chapter leaders from across Latin America: Bolivia, Chile, Colombia, Ecuador, El Salvador, Mexico, Peru and more.</p>
+        </div>
+        <div class="bp-grid bp-two">
+          <figure><button data-full="img/pes-r9-clt-group.webp"><img src="img/pes-r9-clt-group.webp" loading="lazy" width="1280" height="853" alt="Group photo of IEEE PES Region 9 chapter leaders holding national flags and chapter banners"></button><figcaption>Region 9 chapter leaders</figcaption></figure>
+          <figure><button data-full="img/pes-r9-clt-candid.webp"><img src="img/pes-r9-clt-candid.webp" loading="lazy" width="1280" height="853" alt="Luis smiling with a coffee mug during a break at the training"></button><figcaption>Coffee break</figcaption></figure>
+        </div>
+      </div>
 
-  <section id="characteristics">
-    <h2><span class="num">04</span>Electrical Characteristics</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Parameter</th><th>Symbol</th><th>Condition / Tools</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Power Electronics</td><td class="sym">P_EE</td><td class="cond">DC-DC converters, DC microgrids</td><td><div class="level"><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Proficient</div></td></tr>
-          <tr><td>Embedded Systems</td><td class="sym">µC</td><td class="cond">ESP32, Arduino</td><td><div class="level"><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Proficient</div></td></tr>
-          <tr><td>Distributed Control / Game Theory</td><td class="sym">GNE</td><td class="cond">Population games, MPC, CasADi</td><td><div class="level"><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Proficient</div></td></tr>
-          <tr><td>Signal Processing</td><td class="sym">DSP</td><td class="cond">Python, MATLAB</td><td><div class="level"><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Proficient</div></td></tr>
-          <tr><td>Circuit Design</td><td class="sym">PCB</td><td class="cond">KiCad</td><td><div class="level"><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Basic–Intermediate</div></td></tr>
-          <tr><td>Technical Documentation</td><td class="sym">LaTeX</td><td class="cond">Reports, papers</td><td><div class="level"><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Proficient</div></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="applications">
-    <h2><span class="num">05</span>Typical Applications</h2>
-    <div class="apps">
-
-      <article class="app wide">
-        <span class="ref">APP-01</span>
-        <h3><a href="https://github.com/laristizabal1/PV-Emulator" target="_blank" rel="noopener">PV Array Emulator</a></h3>
-        <p>Traceable photovoltaic array emulator built around a programmable DC power supply (EA-PS 10060-170): computes the MPP and I-V curve from real solar data (NASA POWER API) via single/two-diode models, drives the source over SCPI, and exposes live measurements through an optional Modbus TCP bridge for SCADA/PLC integration. Validated against real MPPT-inverter and electronic-load hardware.</p>
-        <p class="collab">With <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a></p>
-        <div class="tags"><span>Power Electronics</span><span>DC Microgrids</span><span>SCPI</span><span>Modbus TCP</span><span>Dash</span></div>
-      </article>
-
-      <article class="app">
-        <span class="ref">APP-02</span>
-        <h3><a href="https://github.com/laristizabal1/EV-Charging-GT" target="_blank" rel="noopener">EV-Charging-GT</a></h3>
-        <p>Distributed EV charging coordination via Generalized Nash Equilibrium population games (PG-GNE), benchmarked against MPC and the centralized optimum (CasADi + IPOPT).</p>
-        <div class="tags"><span>Population Games</span><span>MPC</span><span>CasADi</span><span>Python</span></div>
-      </article>
-
-      <article class="app">
-        <span class="ref">APP-03</span>
-        <h3><a href="https://github.com/fg-edu-tep/MENTORU" target="_blank" rel="noopener">MENTORU</a></h3>
-        <p>Distributed ESP32-based biometric monitoring system: multiple wearables (smartwatch, glasses, chest strap, GSR sensor) broadcast physiological and motion signals over a custom ESP-NOW protocol (ESB-P) to a central receiver that exposes live readings as JSON over HTTP.</p>
-        <p class="collab">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a></p>
-        <div class="tags"><span>ESP32</span><span>ESP-NOW</span><span>KiCad</span><span>LVGL</span></div>
-      </article>
-
-      <article class="app">
-        <span class="ref">APP-04</span>
-        <h3><a href="https://github.com/fgutep/limpiaVidrios" target="_blank" rel="noopener">limpiaVidrios</a></h3>
-        <p>Window-cleaning robot governed by a motor state machine; NeoPixel voltage-level indicators, TCS34725 color sensor, MPU6050 IMU for orientation, gamepad control (Bluepad32), and WiFi telemetry.</p>
-        <p class="collab">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a></p>
-        <div class="tags"><span>ESP32</span><span>State Machines</span><span>MPU6050</span><span>NeoPixel</span></div>
-      </article>
-
-      <article class="app">
-        <span class="ref">APP-05</span>
-        <h3><a href="https://github.com/fgutep/ORCA-Board" target="_blank" rel="noopener">ORCA-Board</a></h3>
-        <p>Custom robotics hardware split into control and power boards. <strong>My contribution: the power board</strong> — a 4-layer, 2 oz design around an LM5175 four-switch buck-boost controller (~10 A), simulated in LTspice across operating corners and routed by hand in KiCad.</p>
-        <p class="collab">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a></p>
-        <div class="tags"><span>KiCad</span><span>Buck-Boost</span><span>LTspice</span><span>PCB Design</span></div>
-      </article>
-
+      <div class="chapter">
+        <div>
+          <span class="mono">IEEE SPEC</span>
+          <h3>Presenting the work</h3>
+          <p>Speaking at IEEE SPEC and meeting the engineers and students who make up the power community in the region.</p>
+        </div>
+        <div class="bp-grid bp-spec">
+          <figure><button data-full="img/spec-lunch.webp"><img src="img/spec-lunch.webp" loading="lazy" width="1600" height="1064" alt="Luis at a conference lunch table"></button><figcaption>Between sessions</figcaption></figure>
+          <figure><button data-full="img/spec-talk.webp"><img src="img/spec-talk.webp" loading="lazy" width="1600" height="1064" alt="Luis presenting with a microphone next to a projected slide"></button><figcaption>On stage</figcaption></figure>
+          <figure><button data-full="img/spec-dinner.webp"><img src="img/spec-dinner.webp" loading="lazy" width="1600" height="1200" alt="Conference dinner group at an outdoor table beside a colonial watchtower at night"></button><figcaption>Conference dinner</figcaption></figure>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="revisions">
-    <h2><span class="num">06</span>Revision History</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Rev</th><th>Date</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr><td class="sym">1.0</td><td class="cond">2026-07</td><td>Initial profile release</td></tr>
-          <tr><td class="sym">1.1</td><td class="cond">2026-07</td><td>Added EV-Charging-GT (PG-GNE); new distributed-control characteristic</td></tr>
-          <tr><td class="sym">1.2</td><td class="cond">2026-07</td><td>Unified profile language to English</td></tr>
-          <tr><td class="sym">1.3</td><td class="cond">2026-10</td><td>Added ORCA-Board</td></tr>
-        </tbody>
-      </table>
+  <!-- ===== Skills ===== -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Tool<em>kit</em></h2>
+        <p>Where I'm most comfortable, from the converter up to the optimizer.</p>
+      </div>
+      <div class="skills">
+        <div class="skill"><span class="mono">01</span><h4>Power</h4><ul><li>DC-DC converters</li><li>DC microgrids</li><li>LTspice simulation</li><li>Programmable sources · SCPI</li></ul></div>
+        <div class="skill"><span class="mono">02</span><h4>Embedded</h4><ul><li>ESP32 · Arduino</li><li>State-machine firmware</li><li>IMU &amp; sensor fusion</li><li>ESP-NOW · WiFi telemetry</li></ul></div>
+        <div class="skill"><span class="mono">03</span><h4>Control</h4><ul><li>Population games · GNE</li><li>Model predictive control</li><li>CasADi · IPOPT</li><li>Signal processing</li></ul></div>
+        <div class="skill"><span class="mono">04</span><h4>Tools</h4><ul><li>KiCad PCB design</li><li>Python · MATLAB</li><li>Modbus TCP · Dash</li><li>LaTeX</li></ul></div>
+      </div>
     </div>
-    <p class="note">Linearity of ideas outside the recommended operating range is not guaranteed.</p>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="eyebrow mono">Contact</p>
+      <h2>Let's build something <em>worth measuring.</em></h2>
+      <div class="cta">
+        <a class="btn solid" href="mailto:luis0415angelco@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/luis-angel-aristizabal-correa-09015a359/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/laristizabal1" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
   </section>
 
 </main>
-</div>
 
 <footer>
-  <span>© 2026 Luis Aristizabal</span>
-  <span>LA-EE/EI · Rev 1.3 · Sheet 1 of 1</span>
+  <div class="wrap">
+    <span>© 2026 Luis Aristizabal · Bogotá</span>
+    <a href="datasheet.html">Prefer specs? Read the datasheet edition →</a>
+  </div>
 </footer>
 
+<dialog id="lightbox" aria-label="Photo viewer">
+  <button class="close" aria-label="Close">×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
 <script>
-  // Highlight the section currently in view in the Contents rail.
-  const links = [...document.querySelectorAll('.toc a')];
-  const byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        links.forEach(a => a.classList.remove('active'));
-        byId[e.target.id]?.classList.add('active');
-      }
+  const box = document.getElementById('lightbox');
+  const boxImg = box.querySelector('img');
+  const boxCap = box.querySelector('p');
+  document.querySelectorAll('button[data-full]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      boxImg.src = btn.dataset.full;
+      boxImg.alt = img.alt;
+      boxCap.textContent = btn.closest('figure').querySelector('figcaption')?.textContent || '';
+      box.showModal();
     });
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
+  });
+  box.addEventListener('click', e => { if (e.target !== boxImg) box.close(); });
+  // Respect reduced-motion: don't autoplay the demo clip.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+  }
 </script>
 
 </body>
