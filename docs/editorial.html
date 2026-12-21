@@ -349,21 +349,20 @@
           <div>
             <h3>RASTRO</h3>
             <p class="standfirst">If a motorcycle is stolen, its owner should be able to see where it is and stop it, without putting anyone at risk.</p>
-            <p>A tracking and immobilization device for motorcycles, built for the Electronics Workshop course. An ESP32 board with a 4G LTE modem and GNSS (LilyGO T-A7670) reports position, speed and battery over HTTPS. The owner follows the bike live on a web dashboard and can cut it remotely.</p>
-            <p>The cut is designed to be safe (<a class="ref" href="#fig-rastro">Fig. 9</a>). The command waits on the server and rides back on the tracker's next telemetry response, and the relay only opens once the bike is below 5 km/h. The relay state is kept in flash, so disconnecting the battery does not release the bike, and the tracker acknowledges a command only after it has acted on it.</p>
-            <p>Behind it sits a FastAPI backend with 15 endpoints: JWT for owners, and per-device API keys stored only as hashes. It is deployed on free tiers of Vercel and Neon Postgres. On real hardware with a prepaid SIM, the tracker reported over 4G and got a GNSS fix in about a minute under open sky.</p>
+            <p>A tracking and immobilization device for motorcycles, built for the Electronics Workshop course. A hidden 4G and GPS tracker reports where the bike is, how fast it is moving and how much battery it has left. The owner follows it live from any browser and can stop it remotely (<a class="ref" href="#fig-rastro">Fig. 9</a>).</p>
+            <p>The remote stop is designed to be safe. The bike is only cut once it is below 5 km/h, the tracker confirms to the owner after it has acted, and the bike stays stopped even if someone disconnects the battery.</p>
+            <p>We tested it on the street with a prepaid SIM: the tracker reported over 4G and got a GPS fix in about a minute under open sky.</p>
             <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a></p>
           </div>
           <ul class="facts">
             <li class="big"><b>Best project</b><span>Electronic Engineering, Semana de la Innovación, Universidad de los Andes</span></li>
-            <li><span>Board</span><span>LilyGO T-A7670 (ESP32, 4G, GNSS)</span></li>
-            <li><span>Report cycle</span><span>15 s moving, 60 s parked</span></li>
+            <li><span>Tracking</span><span>Live, over 4G and GPS</span></li>
             <li><span>Safe cut</span><span>Only below 5 km/h</span></li>
-            <li><span>Backend</span><span>FastAPI, Postgres</span></li>
-            <li><span>Hosting</span><span>Vercel + Neon, free tier</span></li>
+            <li><span>Battery removed</span><span>Bike stays stopped</span></li>
+            <li><span>Access</span><span>Any browser</span></li>
           </ul>
         </div>
-        <figure class="infig" id="fig-rastro"><div class="sheet"><button data-full="img/rastro-immobilize.svg" aria-label="Enlarge the RASTRO command sequence"><img src="img/rastro-immobilize.svg" loading="lazy" width="608" height="446" alt="Sequence diagram between the owner dashboard, the FastAPI backend and the RASTRO tracker: the owner posts an immobilize command, the backend queues it, the tracker posts telemetry and receives the pending command in the response, cuts the relay only below 5 km/h and saves the state, then acknowledges; the dashboard polls and sees the bike as immobilized"></button></div><figcaption><b>Fig. 9</b>How a remote cut reaches the bike. The command rides on the tracker's own telemetry cycle, and the relay waits until the bike has stopped.</figcaption></figure>
+        <figure class="infig" id="fig-rastro"><div class="sheet"><button data-full="img/rastro-how-it-works.svg" aria-label="Enlarge the RASTRO overview"><img src="img/rastro-how-it-works.svg" loading="lazy" width="636" height="315" alt="How RASTRO works: the bike reports to the RASTRO service, the owner watches it live and can order a stop, which happens only below 5 km/h"></button></div><figcaption><b>Fig. 9</b>How RASTRO works for its owner: the bike reports, the owner watches, and a remote stop waits until the bike is safe to stop.</figcaption></figure>
       </article>
 
       <article class="feature" id="ev">
