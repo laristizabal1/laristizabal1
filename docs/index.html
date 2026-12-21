@@ -116,12 +116,14 @@
   .spec dt, .spec dd { margin: 0; padding: 8px 10px; }
   .spec dt { color: var(--ink-3); border-right: 1px solid var(--rule); text-transform: uppercase; font-size: 10.5px; letter-spacing: .08em; }
   .gallery { grid-column: 2; display: grid; gap: 12px; margin-top: 30px; }
-  .g-orca { grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: 240px 240px auto; }
+  .g-orca { grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: 212px 212px 240px auto; }
+  .g-orca .b { grid-column: span 2; grid-row: span 2; }
   .g-orca .film { grid-column: 1 / -1; aspect-ratio: 16 / 9; background: #0c0f0d; }
   .g-orca .vid video, .g-orca .film video { object-fit: contain; background: #0c0f0d; }
   .g-orca .vid { background: #0c0f0d; }
   .g-orca .a { grid-row: span 2; }
   .g-orca .d { grid-column: span 2; }
+  .g-orca .c { grid-column: 1; }
   .g-lv { grid-template-columns: 0.9fr 1fr 1.45fr; align-items: stretch; }
   .gallery figure { margin: 0; position: relative; overflow: hidden; border-radius: 3px; background: var(--paper-2); }
   .gallery img, .gallery video { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
@@ -220,9 +222,10 @@
     .project { grid-template-columns: 1fr; }
     .project .num { font-size: 34px; margin-bottom: 10px; }
     .gallery, .plot { grid-column: 1; }
-    .g-orca { grid-template-columns: 1fr 1fr; grid-template-rows: 440px 150px 200px auto; }
+    .g-orca { grid-template-columns: 1fr 1fr; grid-template-rows: 440px auto 150px auto; }
     .g-orca .a { grid-row: auto; grid-column: span 2; }
-    .g-orca .d { grid-column: span 2; }
+    .g-orca .b { grid-row: auto; aspect-ratio: 1400 / 960; }
+    .g-orca .c, .g-orca .d { grid-column: span 1; }
     .g-lv { grid-template-columns: 1fr 1fr; }
     .g-lv .vid { grid-column: span 2; order: -1; max-height: 520px; }
     .bp-pes, .bp-two, .bp-spec { grid-template-columns: 1fr; grid-auto-rows: 230px; }
@@ -318,7 +321,7 @@
             <video src="media/krill-promo.mp4" poster="img/krill-promo-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="900" aria-label="KRILL promo: the power board holds a steady output while the battery voltage changes"></video>
             <span class="video-tag">KRILL · PROMO</span>
           </figure>
-          <figure class="b"><button data-full="img/orca-power-pcb.webp"><img src="img/orca-power-pcb.webp" loading="lazy" width="960" height="1280" alt="Close view of the assembled green KRILL buck-boost PCB with inductor, capacitors and XT60 connectors"></button><figcaption>KRILL, assembled</figcaption></figure>
+          <figure class="b"><button data-full="img/krill-board.webp"><img src="img/krill-board.webp" loading="lazy" width="1400" height="960" alt="Top view of the KRILL power board: XT60 input and output connectors, the 4.7 µH inductor, four MOSFETs around the R005 shunt, and the LM5175 controller"></button><figcaption>KRILL power board</figcaption></figure>
           <figure class="c"><button data-full="img/orca-robot.webp"><img src="img/orca-robot.webp" loading="lazy" width="1280" height="960" alt="The stacked ORCA robot with a webcam on top, brass standoffs and blue printed plates"></button><figcaption>Vision robot stack</figcaption></figure>
           <figure class="d"><button data-full="img/orca-power-assembled.webp"><img src="img/orca-power-assembled.webp" loading="lazy" width="1600" height="1200" alt="The KRILL power board mounted on a blue 3D-printed robot base between two wheels, next to the battery"></button><figcaption>KRILL on the robot base</figcaption></figure>
           <figure class="film">
