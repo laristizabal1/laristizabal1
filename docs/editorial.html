@@ -84,7 +84,7 @@
   .facts li span:first-child { color: var(--ink-3); }
   .facts li span:last-child { text-align: right; }
   .facts .big { display: block; padding: 18px 0 14px; border-bottom: 1px solid var(--rule); }
-  .facts .big b { display: block; font: 300 54px/1 var(--serif); color: var(--red); letter-spacing: -.03em; }
+  .facts .big b { display: block; font: 300 clamp(40px, 4.4vw, 54px)/1 var(--serif); color: var(--red); letter-spacing: -.03em; }
   .facts .big span { color: var(--ink-3); font-size: 14px; }
 
   .plates { grid-column: 2; display: grid; gap: 18px; margin-top: 44px; }
@@ -114,7 +114,7 @@
   .pull cite { display: block; font: 600 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-style: normal; margin-top: 14px; }
 
   /* Briefs */
-  .briefs { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
+  .briefs { display: grid; grid-template-columns: minmax(0, 640px); padding-left: 160px; margin-top: 40px; }
   .brief { padding: 28px 28px 0 0; }
   .brief + .brief { padding-left: 28px; border-left: 1px solid var(--rule); }
   .brief h4 { font: 400 28px/1.1 var(--serif); letter-spacing: -.02em; margin: 10px 0 10px; }
@@ -126,10 +126,11 @@
   .infig { grid-column: 2; margin: 44px 0 0; }
   .infig .sheet { background: #fff; border: 1px solid var(--rule); padding: 22px 24px; }
   .infig .sheet img { display: block; width: 100%; height: auto; }
-  .infig button { all: unset; display: block; cursor: zoom-in; }
+  .infig button { all: unset; display: block; width: 100%; cursor: zoom-in; }
   .infig button:focus-visible { outline: 2px solid var(--red); }
   .infig figcaption { font: italic 300 14.5px/1.45 var(--serif); color: var(--ink-3); padding-top: 10px; max-width: 75ch; }
   .infig figcaption b { font: 600 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); font-style: normal; margin-right: 6px; }
+  #fig-rastro .sheet img { max-width: 860px; margin: 0 auto; }
   a.ref { font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--red); white-space: nowrap; }
   .p-pv { grid-template-columns: 1fr 1.25fr; align-items: start; }
   .p-pv .frame { aspect-ratio: auto; background: #fff; border: 1px solid var(--rule); padding: 10px; }
@@ -194,7 +195,7 @@
   @media (max-width: 980px) {
     .hero .wrap, .feature .deck, .story { grid-template-columns: 1fr; gap: 36px; }
     .hero .portrait { max-width: 360px; }
-    .briefs, .skills { grid-template-columns: 1fr; }
+    .briefs, .skills { grid-template-columns: 1fr; } .briefs { padding-left: 0; }
     .brief + .brief, .skill + .skill { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); margin-top: 24px; }
   }
   @media (max-width: 720px) {
@@ -342,14 +343,37 @@
         </div>
       </article>
 
-      <article class="feature" id="ev">
+      <article class="feature" id="rastro">
         <div class="n">04</div>
+        <div class="deck">
+          <div>
+            <h3>RASTRO</h3>
+            <p class="standfirst">If a motorcycle is stolen, its owner should be able to see where it is and stop it, without putting anyone at risk.</p>
+            <p>A tracking and immobilization device for motorcycles, built for the Electronics Workshop course. An ESP32 board with a 4G LTE modem and GNSS (LilyGO T-A7670) reports position, speed and battery over HTTPS. The owner follows the bike live on a web dashboard and can cut it remotely.</p>
+            <p>The cut is designed to be safe (<a class="ref" href="#fig-rastro">Fig. 9</a>). The command waits on the server and rides back on the tracker's next telemetry response, and the relay only opens once the bike is below 5 km/h. The relay state is kept in flash, so disconnecting the battery does not release the bike, and the tracker acknowledges a command only after it has acted on it.</p>
+            <p>Behind it sits a FastAPI backend with 15 endpoints: JWT for owners, and per-device API keys stored only as hashes. It is deployed on free tiers of Vercel and Neon Postgres. On real hardware with a prepaid SIM, the tracker reported over 4G and got a GNSS fix in about a minute under open sky.</p>
+            <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a></p>
+          </div>
+          <ul class="facts">
+            <li class="big"><b>Best project</b><span>Electronic Engineering, Semana de la Innovación, Universidad de los Andes</span></li>
+            <li><span>Board</span><span>LilyGO T-A7670 (ESP32, 4G, GNSS)</span></li>
+            <li><span>Report cycle</span><span>15 s moving, 60 s parked</span></li>
+            <li><span>Safe cut</span><span>Only below 5 km/h</span></li>
+            <li><span>Backend</span><span>FastAPI, Postgres</span></li>
+            <li><span>Hosting</span><span>Vercel + Neon, free tier</span></li>
+          </ul>
+        </div>
+        <figure class="infig" id="fig-rastro"><div class="sheet"><button data-full="img/rastro-immobilize.svg" aria-label="Enlarge the RASTRO command sequence"><img src="img/rastro-immobilize.svg" loading="lazy" width="608" height="446" alt="Sequence diagram between the owner dashboard, the FastAPI backend and the RASTRO tracker: the owner posts an immobilize command, the backend queues it, the tracker posts telemetry and receives the pending command in the response, cuts the relay only below 5 km/h and saves the state, then acknowledges; the dashboard polls and sees the bike as immobilized"></button></div><figcaption><b>Fig. 9</b>How a remote cut reaches the bike. The command rides on the tracker's own telemetry cycle, and the relay waits until the bike has stopped.</figcaption></figure>
+      </article>
+
+      <article class="feature" id="ev">
+        <div class="n">05</div>
         <div class="deck">
           <div>
             <h3>Charging a fleet with no one in charge</h3>
             <p class="standfirst">Ten cars, one transformer and no central coordinator. How close can they get to the optimum on their own?</p>
             <p>Each electric vehicle is modelled as a population in a generalized Nash equilibrium population game. A Lagrangian payoff mechanism puts a price on the shared transformer capacity, and each car revises its own charging schedule against that price, so no one solves the fleet's problem centrally.</p>
-            <p>We compared it with uncoordinated charging, centralized model predictive control (6-hour receding horizon) and the centralized optimum (a convex QP in CasADi + IPOPT) across three congestion scenarios. Left alone, the fleet blows through the transformer limit: in the evening-rush scenario 80 % of the cars arrive at 18:00 and demand peaks at 39 kW on a 22 kW limit (<a class="ref" href="#fig-ev">Fig. 9</a>). The distributed version, running online with the same 6-hour horizon as MPC, stays under the limit and lands within 5 % of the optimum, practically tied with centralized MPC (<a class="ref" href="#tab-ev">Table 1</a>).</p>
+            <p>We compared it with uncoordinated charging, centralized model predictive control (6-hour receding horizon) and the centralized optimum (a convex QP in CasADi + IPOPT) across three congestion scenarios. Left alone, the fleet blows through the transformer limit: in the evening-rush scenario 80 % of the cars arrive at 18:00 and demand peaks at 39 kW on a 22 kW limit (<a class="ref" href="#fig-ev">Fig. 10</a>). The distributed version, running online with the same 6-hour horizon as MPC, stays under the limit and lands within 5 % of the optimum, practically tied with centralized MPC (<a class="ref" href="#tab-ev">Table 1</a>).</p>
             <p class="byline">With Juan José Rincón Perico · built on the <em>popgames</em> toolbox</p>
           </div>
           <ul class="facts">
@@ -366,7 +390,7 @@
             <div class="ev-panels" id="ev-panels"></div>
             <div class="ev-tip" id="ev-tip" role="status"></div>
           </div>
-          <figcaption><b>Fig. 9</b>Total fleet charging power over the day in the three scenarios (kW). Hover or tap a panel to read each hour.</figcaption>
+          <figcaption><b>Fig. 10</b>Total fleet charging power over the day in the three scenarios (kW). Hover or tap a panel to read each hour.</figcaption>
         </figure>
         <div class="infig" id="tab-ev" style="margin-top:8px">
           <table class="gap">
@@ -384,12 +408,7 @@
 
       <div class="briefs">
         <div class="brief">
-          <span class="label red">Award</span>
-          <h4>RASTRO</h4>
-          <p>Best Electronic Engineering project of the semester at Universidad de los Andes' <em>Semana de la Innovación</em>.</p>
-        </div>
-        <div class="brief">
-          <span class="label">05 · Embedded</span>
+          <span class="label">Also · Embedded</span>
           <h4><a href="https://github.com/fg-edu-tep/MENTORU" target="_blank" rel="noopener">MENTORU</a></h4>
           <p>Distributed ESP32 biometric monitoring: wearables broadcast physiological and motion signals over a custom ESP-NOW protocol to a receiver serving live JSON over HTTP.</p>
         </div>
